@@ -50,9 +50,20 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
+// Revision after first run (100/159, verified by running the
+// program): "replying 'k'" never says who received the letter, so
+// the betrayal floats free of the apology; "just spent" is filler;
+// and a fully grammatical second sentence sounds composed, not
+// like a screen dimming. Three fixes: "guarded" replaces "carried"
+// (a sentry on duty for three years, not a bag), "sent them" ties
+// the 'k' to the apology's intended recipient, and the second
+// sentence breaks into a fragment — "My last percent —" — so the
+// line itself runs out of breath before the one-letter punch.
+// 96 characters, punch still last, nothing left to cut without
+// losing the recipient or the three years.
 const MAX_CHARACTERS = 159;
 const LINE =
-  "Three years I carried your unsent 'sorry, I was wrong.' You just spent my last percent replying 'k'.";
+  "Three years I guarded your unsent 'sorry, I was wrong.' My last percent — and you sent them 'k'.";
 
 function validateEntry(text: string): number {
   const count = [...text].length; // code points, not UTF-16 units
